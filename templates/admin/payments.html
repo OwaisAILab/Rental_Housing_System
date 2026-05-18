@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Payments — Admin{% endblock %}
+{% block content %}
+<h2 style="margin-bottom:18px;">Payment Records</h2>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:20px;">
+    <div class="card" style="text-align:center; border-top:3px solid #06d6a0;">
+        <div style="font-size:28px; font-weight:700; color:#06d6a0;">
+            Rs. {{ "{:,}".format(total_collected) }}
+        </div>
+        <div style="color:#666; font-size:13px; margin-top:4px;">✅ Total Collected</div>
+    </div>
+    <div class="card" style="text-align:center; border-top:3px solid #ef476f;">
+        <div style="font-size:28px; font-weight:700; color:#ef476f;">
+            Rs. {{ "{:,}".format(total_outstanding) }}
+        </div>
+        <div style="color:#666; font-size:13px; margin-top:4px;">⚠️ Total Outstanding</div>
+    </div>
+</div>
+
+<div class="card">
+    {% if payments %}
+    <table>
+        <thead>
+            <tr><th>Tenant</th><th>House</th><th>Month</th><th>Amount</th><th>Status</th><th>Paid On</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+        {% for p in payments %}
+        <tr>
+            <td>{{ p.user_id }}</td>
+            <td><strong>#{{ p.house_number }}</strong></td>
+            <td>{{ p.month }}</td>
+            <td>Rs. {{ "{:,}".format(p.amount) }}</td>
+            <td>
+                <span class="badge {% if p.status == 'paid' %}badge-approved{% else %}badge-rejected{% endif %}">
+                    {{ p.status }}
+                </span>
+            </td>
+            <td>{{ p.paid_on or '—' }}</td>
+            <td>
+                {% if p.status == 'unpaid' %}
+                <form method="post" action="/admin/payments/{{ p.id }}/mark-paid">
+                    <button class="btn btn-success" type="submit" style="padding:4px 12px;">Mark Paid</button>
+                </form>
+                {% else %}—{% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div style="text-align:center; padding:40px; color:#888;">
+        <div style="font-size:40px; margin-bottom:12px;">💰</div>
+        <p>No payment records yet.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

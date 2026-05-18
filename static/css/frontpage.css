@@ -1,0 +1,334 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+  width:100%;
+  background:url('https://content-cdn.zameen.com/1633593294605_43a94542c0.jfif')
+  center/cover no-repeat;
+  position:relative;
+}
+
+/* TOPBAR */
+.topbar{
+  width:100%;
+  height:70px;
+  padding:0 40px;
+  border-bottom:1px solid #e5e5e5;
+  background:#fff;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:14px;
+  font-weight:600;
+}
+
+.logo{
+  width:18px;
+  height:18px;
+  background:#111;
+  border-radius:4px;
+}
+
+/* BUTTONS */
+.topbar-buttons{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.btn-outline{
+  padding:11px 22px;
+  border:1px solid #111;
+  background:transparent;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:14px;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.btn-outline:hover{
+  background:#111;
+  color:#fff;
+}
+
+.btn-filled{
+  padding:11px 24px;
+  border:none;
+  background:#111;
+  color:#fff;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:14px;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.btn-filled:hover{
+  background:#333;
+}
+
+/* MAIN */
+.container{
+  width:100%;
+  max-width:1100px;
+  margin:auto;
+  padding:60px 40px;
+  display:flex;
+  justify-content:center;
+}
+
+.content{
+  width:100%;
+  max-width:760px;
+}
+
+.subtitle{
+  font-size:15px;
+  color:#000000;
+  background-color: #dff5ef; /* Consider rgba for transparency if background image needs to show */
+  line-height:1.7;
+  max-width:620px;
+  margin-bottom:40px;
+}
+
+h1{
+  font-size:52px;
+  line-height:1.05;
+  font-weight:500;
+  margin-bottom:22px;
+  max-width:620px;
+  background-color: #dff5ef; /* Consider rgba for transparency */
+}
+
+.desc{
+  font-size:15px;
+  color:#000000;
+  background-color: #dff5ef; /* Consider rgba for transparency */
+  line-height:1.7;
+  max-width:620px;
+  margin-bottom:40px;
+}
+
+/* CARD */
+.map-card{
+  background:#fff;
+  border-radius:22px;
+  padding:28px;
+  border:1px solid #ececec;
+  box-shadow:0 2px 10px rgba(0,0,0,0.03);
+}
+
+.map-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:24px;
+}
+
+.map-title{
+  font-size:11px;
+  letter-spacing:2px;
+  color:#777;
+  text-transform:uppercase;
+}
+
+.legend{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  font-size:12px;
+  color:#666;
+}
+
+.legend-item{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+}
+
+.green-dot{
+  background:#57d28f;
+}
+
+.red-dot{
+  background:#f28b8b;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(10, 1fr);
+  gap:8px;
+}
+
+.box{
+  height:72px;
+  border-radius:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:14px;
+  font-weight:600;
+}
+
+.green{
+  background:#dff5ef;
+  color:#222;
+  cursor:pointer;
+  transition:0.3s;
+}
+/* IMPORTANT: Added the missing dot for class selector */
+.green:hover{
+  transform:scale(1.05);
+  background:#c8f0e0;
+}
+
+.red{
+  background:#f8dede;
+  color:#c94747;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .topbar{
+    padding:0 18px;
+  }
+
+  .container{
+    padding:30px 18px;
+  }
+
+  h1{
+    font-size:36px;
+  }
+
+  .grid{
+    grid-template-columns:repeat(5, 1fr);
+  }
+
+  .box{
+    height:62px;
+  }
+
+  .topbar-buttons{
+    gap:10px;
+  }
+
+  .btn-outline,
+  .btn-filled{
+    padding:10px 16px;
+    font-size:13px;
+  }
+}
+
+/* POPUP STYLES */
+.popup{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100vh;
+  background:rgba(0,0,0,0.5);
+
+  display:none; /* Start hidden */
+  align-items:center;
+  justify-content:center;
+
+  z-index:999;
+}
+
+.popup-content{
+  width:90%;
+  max-width:420px;
+
+  background:#fff;
+
+  border-radius:18px;
+
+  padding:30px;
+
+  position:relative;
+
+  max-height:90vh;
+  overflow-y: auto;
+}
+
+.popup-content h2{
+  margin-bottom:20px;
+}
+
+.popup-content p{ /* Added style for the paragraph within popup */
+  margin-bottom: 15px;
+  font-size: 15px;
+  color: #333;
+}
+
+.popup-content form{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.popup-content input{
+  padding:14px;
+  border:1px solid #ddd;
+  border-radius:10px;
+  font-size:14px;
+  outline:none;
+}
+.popup-content input:focus {
+    border-color: #111;
+}
+
+.popup-content button{
+  padding:14px;
+  border:none;
+  background:#111;
+  color:#fff;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.3s;
+}
+.popup-content button:hover{
+  background:#333;
+}
+
+
+.close-btn{
+  position:absolute;
+  top:14px;
+  right:18px;
+  font-size:26px;
+  cursor:pointer;
+  color:#666;
+}
+.close-btn:hover{
+    color:#111;
+}
+.orange {
+  background: #fef3e2;
+  color: #b8620a;
+  cursor: not-allowed;
+}
+.orange-dot {
+  background: #f5a623;
+}

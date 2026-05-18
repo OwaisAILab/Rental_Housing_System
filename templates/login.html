@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — Meethani Housing Society</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background: url('https://content-cdn.zameen.com/1633593294605_43a94542c0.jfif') center/cover no-repeat;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .login-box {
+            background: white;
+            border-radius: 18px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+        }
+        .logo-row {
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 28px;
+        }
+        .logo-row img {
+            width: 42px; height: 42px;
+            border-radius: 8px; object-fit: cover;
+        }
+        .logo-row span { font-size: 15px; font-weight: 700; color: #1a1a2e; }
+        h2 { font-size: 22px; font-weight: 700; color: #1a1a2e; margin-bottom: 6px; }
+        p.sub { font-size: 13px; color: #888; margin-bottom: 24px; }
+        label { font-size: 13px; font-weight: 600; color: #444; display: block; margin-bottom: 6px; }
+        input {
+            width: 100%; padding: 12px 14px;
+            border: 1px solid #ddd; border-radius: 10px;
+            font-size: 14px; outline: none; margin-bottom: 16px;
+            transition: border-color 0.2s;
+        }
+        input:focus { border-color: #1a1a2e; }
+        button {
+            width: 100%; padding: 13px;
+            background: #1a1a2e; color: white;
+            border: none; border-radius: 10px;
+            font-size: 15px; font-weight: 600;
+            cursor: pointer; transition: background 0.2s;
+        }
+        button:hover { background: #2d2d4e; }
+        .error {
+            background: #ffe0e6; color: #c0392b;
+            padding: 10px 14px; border-radius: 8px;
+            font-size: 13px; margin-bottom: 16px;
+        }
+        .hint {
+            text-align: center; margin-top: 18px;
+            font-size: 13px; color: #aaa;
+        }
+        .hint a { color: #1a1a2e; text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+<div class="login-box">
+    <div class="logo-row">
+        <img src="/static/logo.jpg" alt="Logo">
+        <span>Meethani Housing Society</span>
+    </div>
+    <h2>Welcome back</h2>
+    <p class="sub">Sign in to your account to continue</p>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/login">
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Enter your username" required autofocus>
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter your password" required>
+        <button type="submit">Sign In</button>
+    </form>
+    <div class="hint">
+        Don't have an account? <a href="/">Apply for a house</a> on the map.
+    </div>
+</div>
+</body>
+</html>

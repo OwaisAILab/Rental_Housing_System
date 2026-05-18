@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Applications — Admin{% endblock %}
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+    <h2>Residency Applications</h2>
+    <span style="font-size:13px; color:#888;">{{ applications|length }} total</span>
+</div>
+
+<div class="card">
+    {% if applications %}
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Full Name</th>
+                <th>CNIC</th>
+                <th>Phone</th>
+                <th>House</th>
+                <th>Move-in Date</th>
+                <th>Income</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for app in applications %}
+        <tr>
+            <td style="color:#888;">{{ app.id }}</td>
+            <td><strong>{{ app.full_name }}</strong><br>
+                <span style="font-size:12px; color:#aaa;">{{ app.email }}</span>
+            </td>
+            <td>{{ app.cnic }}</td>
+            <td>{{ app.phone }}</td>
+            <td><strong>#{{ app.house_number }}</strong></td>
+            <td>{{ app.move_in_date }}</td>
+            <td>Rs. {{ app.monthly_income }}</td>
+            <td>
+                <span class="badge badge-{{ app.status }}">{{ app.status }}</span>
+            </td>
+            <td>
+                {% if app.status == 'pending' %}
+                <div style="display:flex; gap:6px;">
+                    <form method="post" action="/admin/applications/{{ app.id }}/approve">
+                        <button class="btn btn-success" type="submit"
+                            style="padding:5px 12px; font-size:13px;">✅ Approve</button>
+                    </form>
+                    <form method="post" action="/admin/applications/{{ app.id }}/reject">
+                        <button class="btn btn-danger" type="submit"
+                            style="padding:5px 12px; font-size:13px;">❌ Reject</button>
+                    </form>
+                </div>
+                {% else %}
+                <span style="color:#ccc; font-size:13px;">—</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div style="text-align:center; padding:40px; color:#888;">
+        <div style="font-size:40px; margin-bottom:12px;">📋</div>
+        <p>No applications yet.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

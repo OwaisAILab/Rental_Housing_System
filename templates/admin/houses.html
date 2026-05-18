@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Houses — Admin{% endblock %}
+{% block content %}
+<h2 style="margin-bottom:18px;">Manage Houses</h2>
+<div class="card">
+    <table>
+        <thead><tr><th>House #</th><th>Status</th><th>Update</th></tr></thead>
+        <tbody>
+        {% for house in houses %}
+        <tr>
+            <td>{{ house.id }}</td>
+            <td><span class="badge badge-{{ house.status }}">{{ house.status }}</span></td>
+            <td>
+                <form method="post" action="/admin/houses/{{ house.id }}/status" style="display:inline;display:flex;gap:8px;">
+                    <select name="status" style="width:140px;">
+                        <option value="vacant"  {% if house.status=='vacant' %}selected{% endif %}>Vacant</option>
+                        <option value="rented"  {% if house.status=='rented' %}selected{% endif %}>Rented</option>
+                        <option value="maintenance" {% if house.status=='maintenance' %}selected{% endif %}>Maintenance</option>
+                    </select>
+                    <button class="btn btn-primary" type="submit" style="padding:6px 12px;">Save</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

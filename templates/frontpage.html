@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Best Housing Society-Karachi</title>
+  <link rel="stylesheet" href="/static/css/frontpage.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <img src="/static/logo.jpg" style="width:32px;height:32px;border-radius:6px;object-fit:cover;" alt="logo">
+       Meethani Housing Society
+    </div>
+
+    <div class="topbar-buttons">
+      <button class="btn-outline" onclick="window.location.href='/login'">Login</button>
+      <button class="btn-filled" onclick="window.location.href='static/mappings.png'">Society Map</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="content">
+      <div class="subtitle">
+        Masterplan • 100 Residences
+      </div>
+
+      <h1>
+        Live where modern design meets community management.
+      </h1>
+
+      <p class="desc">
+        Explore our 100-residence master plan. Select an
+        available unit to start your application — rented homes
+        are shown in red.
+      </p>
+
+      <div class="map-card">
+        <div class="map-header">
+          <div class="map-title">
+            Explore Map
+          </div>
+
+          <div class="legend">
+            <div class="legend-item">
+              <div class="dot green-dot"></div>
+              Vacant
+              <span id="vacant-count" style="
+              background-color: #57d28f;
+              color: #fff;
+              padding: 1px 8px;
+              border-radius: 12px;
+              font-size: 12px;
+              font-weight: 700;
+              margin-left: 4px;
+              "></span>
+            </div>
+            <div class="legend-item">
+              <div class="dot orange-dot"></div>
+              Under Maintenance
+              <span id="maintenance-count" style="
+              background-color: #f5a623;
+              color: #fff;
+              padding: 1px 8px;
+              border-radius: 12px;
+              font-size: 12px;
+              font-weight: 700;
+              margin-left: 4px;
+              "></span>
+            </div>
+            <div class="legend-item">
+              <div class="dot red-dot"></div>
+              Rented
+              <span id="rented-count" style="
+              background-color: #f28b8b;
+              color: #fff;
+              padding: 1px 8px;
+              border-radius: 12px;
+              font-size: 12px;
+              font-weight: 700;
+              margin-left: 4px;
+              "></span>
+            </div>
+          </div>
+          
+        </div>
+
+        <div class="grid" id="houses-grid">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="closePopup()">×</span>
+      <h2>Residency Application</h2>
+      <p>Applying for House No: <strong id="house-number"></strong></p>
+      <form id="application-form">
+        <input type="hidden" id="apply-house-id" name="house_id">
+
+        <input type="text" name="user_id" placeholder="User ID" required>
+        <input type="password" name="password" placeholder="Choose a Password"
+          pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,16}"
+          title="8–16 characters with at least one uppercase, lowercase, digit and special character (@$!%*?&)"
+          required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <input type="text" name="full_name" placeholder="Full Name" required>
+        <input type="text" name="phone_number" placeholder="Phone Number" required>
+        <input type="text" name="cnic" placeholder="CNIC" required>
+        <input type="number" name="family_members" placeholder="Family Members" required>
+        <input type="number" name="monthly_income" placeholder="Monthly Income" required>
+        <input type="date" name="expected_move_in_date" placeholder="Expected Move-in Date" required>
+        <button type="button" onclick="closePopup()" style="
+          padding:14px; border:1px solid #ddd; background:transparent;
+          color:#666; border-radius:10px; cursor:pointer; font-weight:600;
+          transition:0.3s;">
+          Cancel
+        </button>
+        <button type="submit">Submit Application</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      fetchHouses();
+    });
+
+    async function fetchHouses() {
+      try {
+        const response = await fetch('/houses');
+        const houses = await response.json();
+        renderHouses(houses);
+      } catch (error) {
+        console.error("Error fetching houses:", error);
+      }
+    }
+
+    function renderHouses(houses) {
+      const grid = document.getElementById('houses-grid');
+      grid.innerHTML = '';
+
+      let vacantCount = 0, rentedCount = 0, maintenanceCount = 0;
+
+      houses.forEach(house => {
+        const box = document.createElement('div');
+        box.classList.add('box');
+        box.innerText = String(house.id).padStart(2, '0');
+
+        if (house.status === 'vacant') {
+          vacantCount++;
+          box.classList.add('green');
+          box.title = `House #${house.id} — Click to apply`;
+          box.addEventListener('click', () => openApplicationPopup(house.id));
+
+        } else if (house.status === 'maintenance') {
+          maintenanceCount++;
+          box.classList.add('orange');
+          box.style.cursor = 'not-allowed';
+          box.title = `House #${house.id} — Under Maintenance`;
+
+        } else {
+          rentedCount++;
+          box.classList.add('red');
+          box.style.cursor = 'not-allowed';
+          box.title = `House #${house.id} — Occupied`;
+        }
+
+        grid.appendChild(box);
+      });
+
+      document.getElementById('vacant-count').textContent = vacantCount;
+      document.getElementById('rented-count').textContent = rentedCount;
+      document.getElementById('maintenance-count').textContent = maintenanceCount;
+    }
+
+    function openApplicationPopup(houseId) {
+      document.getElementById("popup").style.display = "flex";
+      document.getElementById("house-number").innerText = String(houseId).padStart(2, '0');
+      document.getElementById("apply-house-id").value = houseId; // Set the hidden input
+    }
+
+    function closePopup(){
+      document.getElementById("popup").style.display = "none";
+    }
+
+    // Handle form submission for application
+    const applicationForm = document.getElementById('application-form');
+    applicationForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const btn = applicationForm.querySelector('button[type="submit"]');
+      btn.textContent = 'Sending verification email...';
+      btn.disabled = true;
+
+      const houseId = document.getElementById("apply-house-id").value;
+      const formData = new FormData(applicationForm);
+
+      try {
+        const response = await fetch(`/apply/${houseId}`, {
+          method: 'POST',
+          body: new URLSearchParams(formData)
+        });
+
+        if (response.redirected) {
+            window.location.href = response.url;
+            return;
+        }
+
+        const data = await response.json();
+        if (response.ok && data.redirect) {
+            window.location.href = data.redirect;
+        } else {
+            alert('Error: ' + (data.detail || response.statusText));
+            btn.textContent = 'Submit Application';
+            btn.disabled = false;
+        }
+      } catch (error) {
+        alert('An error occurred. Please try again.');
+        btn.textContent = 'Submit Application';
+        btn.disabled = false;
+      }
+    });
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h2 style="margin-bottom:18px;">Admin Dashboard</h2>
+
+<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:14px;">
+    <div class="card" style="text-align:center; border-top:3px solid #06d6a0;">
+        <div style="font-size:36px; font-weight:700; color:#06d6a0;">{{ vacant_count }}</div>
+        <div style="color:#666; font-size:13px; margin-top:4px;">🟢 Vacant Houses</div>
+    </div>
+    <div class="card" style="text-align:center; border-top:3px solid #ef476f;">
+        <div style="font-size:36px; font-weight:700; color:#ef476f;">{{ rented_count }}</div>
+        <div style="color:#666; font-size:13px; margin-top:4px;">🔴 Rented Houses</div>
+    </div>
+    <div class="card" style="text-align:center; border-top:3px solid #f5a623;">
+        <div style="font-size:36px; font-weight:700; color:#f5a623;">{{ maintenance_count }}</div>
+        <div style="color:#666; font-size:13px; margin-top:4px;">🟠 Under Maintenance</div>
+    </div>
+</div>
+
+<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:24px;">
+    <div class="card" style="text-align:center; border-top:3px solid #3a86ff;">
+        <div style="font-size:36px; font-weight:700; color:#3a86ff;">{{ pending_applications }}</div>
+        <div style="color:#666; font-size:13px; margin-top:4px;">📋 Pending Applications</div>
+    </div>
+    <div class="card" style="text-align:center; border-top:3px solid #1a1a2e;">
+        <div style="font-size:36px; font-weight:700; color:#1a1a2e;">{{ total_tenants }}</div>
+        <div style="color:#666; font-size:13px; margin-top:4px;">👥 Total Tenants</div>
+    </div>
+    <div class="card" style="text-align:center; border-top:3px solid {% if unpaid_rents > 0 %}#ef476f{% else %}#06d6a0{% endif %};">
+        <div style="font-size:36px; font-weight:700; color:{% if unpaid_rents > 0 %}#ef476f{% else %}#06d6a0{% endif %};">{{ unpaid_rents }}</div>
+        <div style="color:#666; font-size:13px; margin-top:4px;">💰 Unpaid Rents</div>
+    </div>
+</div>
+
+<div class="card">
+    <h3 style="margin-bottom:14px;">Quick Actions</h3>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="/admin/applications" class="btn btn-primary">📋 Review Applications</a>
+        <a href="/admin/houses" class="btn btn-primary">🏠 Manage Houses</a>
+        <a href="/admin/payments" class="btn btn-primary">💰 Payments</a>
+    </div>
+</div>
+{% endblock %}

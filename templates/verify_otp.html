@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Verify OTP{% endblock %}
+{% block content %}
+<div style="max-width:600px;margin:0 auto;">
+    <div class="card">
+        <h2>Verify Your Application</h2>
+        {% if error %}
+            <div class="alert alert-error">{{ error }}</div>
+        {% endif %}
+        {% if success %}
+            <div class="alert alert-success">
+                ✅ Your application has been verified successfully. Thank you!
+            </div>
+            <p>We will review your application and notify you once it is processed.</p>
+            <p style="margin-top:14px; font-size:14px; color:#555;">
+                You can now log in with the username and password you chose.
+            </p>
+            <a class="btn btn-primary" href="/login" style="margin-top:8px; display:inline-block;">Login to Your Dashboard</a>
+        {% else %}
+            <form method="post" action="/verify-otp">
+                <input type="hidden" name="email" value="{{ email }}">
+                <div class="form-grid">
+                    <label>Email Address<input type="email" value="{{ email }}" disabled></label>
+                    <label>Verification Code<input type="text" name="otp_code" required></label>
+                </div>
+                <button class="btn btn-primary" style="margin-top:20px;" type="submit">Verify Code</button>
+            </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

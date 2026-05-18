@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Residency Management{% endblock %}</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f6f9; color: #333; }
+        nav { background: #1a1a2e; color: white; padding: 14px 24px; display: flex; align-items: center; gap: 20px; }
+        nav a { color: #ccc; text-decoration: none; font-size: 14px; }
+        nav a:hover { color: white; }
+        nav .brand { font-weight: bold; font-size: 18px; color: white; margin-right: auto; }
+        nav .user-badge { font-size: 13px; color: #aaa; }
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        .card { background: white; border-radius: 10px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 20px; }
+        .btn { display: inline-block; padding: 8px 18px; border-radius: 6px; font-size: 14px; cursor: pointer; border: none; text-decoration: none; }
+        .btn-primary { background: #3a86ff; color: white; }
+        .btn-success { background: #06d6a0; color: white; }
+        .btn-danger  { background: #ef476f; color: white; }
+        .btn:hover { opacity: 0.88; }
+        .alert { padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; font-size: 14px; }
+        .alert-error   { background: #ffe0e6; color: #c0392b; }
+        .alert-success { background: #d4edda; color: #1e7e34; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th, td { padding: 10px 14px; border-bottom: 1px solid #eee; text-align: left; }
+        th { background: #f8f9fa; font-weight: 600; }
+        .badge { padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .badge-vacant      { background: #d4edda; color: #1e7e34; }
+        .badge-rented      { background: #fff3cd; color: #856404; }
+        .badge-pending     { background: #cce5ff; color: #004085; }
+        .badge-approved    { background: #d4edda; color: #1e7e34; }
+        .badge-rejected    { background: #f8d7da; color: #721c24; }
+        .badge-unverified  { background: #e2e3e5; color: #383d41; }
+        input, select { width: 100%; padding: 9px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; margin-top: 4px; }
+        label { font-size: 14px; font-weight: 500; display: block; margin-top: 14px; }
+    </style>
+</head>
+<body>
+<nav>
+    <span class="brand">🏠 Meethani Housing Society</span>
+
+    {# Not logged in — show only the map link #}
+    {% if not is_logged_in %}
+        <a href="/">Society Map</a>
+        <a href="/login">Login</a>
+
+    {# Admin — show admin navigation only #}
+    {% elif is_admin %}
+        <span class="user-badge">👤 {{ username }} (Admin)</span>
+        <a href="/admin/">Dashboard</a>
+        <a href="/admin/applications">Applications</a>
+        <a href="/admin/houses">Houses</a>
+        <a href="/admin/payments">Payments</a>
+        <a href="/logout">Logout</a>
+
+    {# Tenant — show tenant navigation only #}
+    {% elif is_tenant %}
+        <span class="user-badge">👤 {{ username }}</span>
+        <a href="/">Society Map</a>
+        <a href="/tenant/dashboard">My Dashboard</a>
+        <a href="/logout">Logout</a>
+    {% endif %}
+</nav>
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+</body>
+</html>
